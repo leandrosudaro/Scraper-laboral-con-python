@@ -6,7 +6,7 @@ import csv
 import os
 
 
-def scap_agrositio(fecha = '29 de febrero', ruta = 'D:\Basurero'):
+def scap_agrositio(fecha = '29 de febrero', ruta = 'datos/'):
     '''Esta función realiza un scrappeo sobre la página de vacantes de agrositio
     la primer variable que se pide es la fecha del día, la segunda es la ruta en la que se busca que se deposite el csv'''
     url = 'https://hiringroom.com/api/vacancies/get_vacancy_list_frame/agrositio' #Dejamos una URL. Importante, la URL no es de agrositio sino de hiringroom porque realmente la alojan en otra página
@@ -66,7 +66,7 @@ def scap_agrositio(fecha = '29 de febrero', ruta = 'D:\Basurero'):
     else:
         print (f'error {respuesta.status_code}')
 
-def GoB_API(fecha = '29 de febrero', ruta = 'D:\Basurero'):
+def GoB_API(fecha = '29 de febrero', ruta = 'datos/'):
     '''Esta función realiza una petición a la API de Get on Board
     la primer variable que se pide es la fecha del día, la segunda es la ruta en la que se busca que se deposite el csv'''
     url = "https://www.getonbrd.com/api/v0/search/jobs" #Dejamos una URL para la API
@@ -109,9 +109,9 @@ def GoB_API(fecha = '29 de febrero', ruta = 'D:\Basurero'):
     except requests.exceptions.RequestException as e:
         print(f"Error de conexión: {e}")
 
-def scap_computrava(valor ,fecha = '29 de febrero', ruta = 'D:\Basurero'):
+def scap_computrava(valor ,fecha = '29 de febrero', ruta = 'datos/'):
     '''Esta función realiza un scrappeo sobre la página de vacantes de computrabajos
-    la primer variable que se pide es la fecha del día, la segunda es la ruta en la que se busca que se deposite el csv, la tercera va a indicar el link donde se extraerá'''
+    la primer variable que se pide va a indicar el link donde se extraerá, la segunda es la fecha del día, la tercera es la ruta en la que se busca que se deposite el csv'''
     links = {
         1 : 'https://ar.computrabajo.com/trabajo-de-analista-de-datos-en-buenos-aires',
         2 : 'https://ar.computrabajo.com/trabajo-de-analista-de-datos-en-buenos-aires?p=2',
@@ -125,7 +125,7 @@ def scap_computrava(valor ,fecha = '29 de febrero', ruta = 'D:\Basurero'):
     } #Ponemos nuestro header para que el sitio no bloquee la conexión por ser automatizada
     respuesta = requests.get(url, headers= header)
 
-    if respuesta.status_code == 200: #Código 200 es que conectó re piola
+    if respuesta.status_code == 200: 
         soup = BeautifulSoup(respuesta.text, 'html.parser') #Metemos en soup todo el html
         print (f'Conectó re piola bro')
         vacantes_list = soup.find_all('article', class_='box_offer') #Del html agarramos todo y vamos a agarrar los links de las vacantes, que visualmente quedan escondidos
