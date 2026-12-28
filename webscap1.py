@@ -15,10 +15,10 @@ def scap_agrositio(fecha = '29 de febrero', ruta = 'D:\Basurero'):
     } #Ponemos nuestro header para que el sitio no bloquee la conexión por ser automatizada
     respuesta = requests.get(url, headers= header)
 
-    if respuesta.status_code == 200: #Código 200 es que conectó re piola
+    if respuesta.status_code == 200: #Código 200 es que logró conectar
         soup = BeautifulSoup(respuesta.text, 'html.parser') #Metemos en soup todo el html
         vacantes_list = soup.find_all('li', class_='vacantes') #Del html agarramos específicamente las partes que empiezan con <li>, donde están las vacantes, y con ello hacemos una lista de vacantes
-        vac_list = [] #las 2 variables se llaman parecido porque soy un estúpido sin imaginación, esta va a ser la lista de datos, la otra es la que hay que usar 
+        vac_list = [] #vac_list va a ser la lista de datos, vacantes_list es la que hay que usar 
         for vacante in  vacantes_list:
             titulo_tag = vacante.find('h3')
             enlace_tag = vacante.find('a', class_='vacancy_link')  #muy importante, extraemos el enlace. Además extraemos más información
@@ -54,7 +54,7 @@ def scap_agrositio(fecha = '29 de febrero', ruta = 'D:\Basurero'):
                 }
 
                 print("Escribiendo los datos a mano...")
-                time.sleep(2) #esto es para que no nos bloquee la IP, sino cagamos
+                time.sleep(2) #agregamos un timing de 2 segundos entre cada ejecución con el fin de evitar que nos bloqueen la IP
                 vac_list.append(diccionario_temporal)
 
             else:
@@ -70,7 +70,7 @@ def GoB_API(fecha = '29 de febrero', ruta = 'D:\Basurero'):
     '''Esta función realiza una petición a la API de Get on Board
     la primer variable que se pide es la fecha del día, la segunda es la ruta en la que se busca que se deposite el csv'''
     url = "https://www.getonbrd.com/api/v0/search/jobs" #Dejamos una URL para la API
-    parametros = { #acá en vez del header, como no estamos haciendo nada ilegal, vamos a simplemente mandar los parámetros que queremos pedir
+    parametros = { #acá en vez del header, como no estamos scrapeando, vamos a simplemente mandar los parámetros que queremos pedir
         "query": "Data Analyst",
         "per_page": 120,  # Resultados por página El máximo es 120, vamos a extraer eso. Quizás se repitan ofertas, pero usar un bucle while para limitarlas no me gustaba porque implicaba más peticiones y un riesgo de que bloqueen la IP
         "page": 1,       # Número de página
@@ -105,8 +105,7 @@ def GoB_API(fecha = '29 de febrero', ruta = 'D:\Basurero'):
                 escritor.writerows(trabajos_lista)
 
             print(f'Archivo guardado en: {nombre_archivo}')
-        #esta función la hizo en su mayoría gémini, claramente me humilló con el método de guardado de archivo
-        #me hace importar más librerías, pero no soy quien para cuestionar esa elegancia de guardado
+        #guardamos los archivos en un csv
     except requests.exceptions.RequestException as e:
         print(f"Error de conexión: {e}")
 
@@ -142,15 +141,10 @@ def scap_computrava(valor ,fecha = '29 de febrero', ruta = 'D:\Basurero'):
 
                 respuesta_sp = requests.get(url_sp, headers= header) #entramos al link de la vacante en concreto, repetimos
                 if respuesta_sp.status_code == 200:
-                    #print(f'{url_sp}')
-                    #print(f"Estado de conexión al detalle: {respuesta_sp.status_code}")
                     soup_sp = BeautifulSoup(respuesta_sp.text, 'html.parser')
                     #acá por sencillez nos vamos a llevar el html por partes porque nos lo separan
-                    #with open("pagina_real.html", "w", encoding="utf-8") as f:
-                    #    f.write(soup_sp.prettify())
                     requisitos_tag = soup_sp.find('ul', class_='disc')
                     salario_tag = soup_sp.select_one('.i_money')
-                    #Acá se está poniendo peliaguda la cosa, vamos a probar distintos métodos para tomar la descripción
                     descripcion_tag = soup_sp.select_one('[description-offer]')
                     
                     titulo = enlace_tag.text.strip()
@@ -199,7 +193,7 @@ def scap_computrava(valor ,fecha = '29 de febrero', ruta = 'D:\Basurero'):
                 }
 
                 print("Escribiendo los datos a mano...")
-                time.sleep(2) #esto es para que no nos bloquee la IP, sino cagamos
+                time.sleep(2) #otro timer para que no bloqueen la IP
                 vac_list.append(diccionario_temporal)
 
             else:
