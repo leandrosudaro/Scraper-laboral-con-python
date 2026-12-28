@@ -11,8 +11,8 @@ formateada = fecha_ejecucion.strftime("%m-%d")
 print(f'La fecha es: {formateada}')
 
 #Creamos una carpeta
-ruta_carpeta = Path("D:" + "\ " +  str(formateada))
-ruta_carpeta.mkdir(exist_ok=True)
+ruta_carpeta = Path("datos")
+ruta_carpeta.mkdir(parents=True, exist_ok=True)
 
 scap_agrositio(str(formateada), str(ruta_carpeta))
 GoB_API(str(formateada), str(ruta_carpeta))

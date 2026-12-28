@@ -127,7 +127,7 @@ def scap_computrava(valor ,fecha = '29 de febrero', ruta = 'datos/'):
 
     if respuesta.status_code == 200: 
         soup = BeautifulSoup(respuesta.text, 'html.parser') #Metemos en soup todo el html
-        print (f'Conectó re piola bro')
+        print (f'Conectó bien')
         vacantes_list = soup.find_all('article', class_='box_offer') #Del html agarramos todo y vamos a agarrar los links de las vacantes, que visualmente quedan escondidos
         vac_list = []
         for vacante in  vacantes_list:
